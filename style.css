@@ -820,7 +820,7 @@ img {
 /* THE VENUE */
 .venue-heading {
     font-family: "Times New Roman", serif;
-    font-size: 27px;
+    font-size: 21px;
     font-weight: normal;
     margin-bottom: 25px;
 }
@@ -828,7 +828,7 @@ img {
 /* VENUE NAME */
 .venue-section h2 {
     font-family: "Cookie", cursive;
-    font-size: 42px;
+    font-size: 50px;
     font-weight: normal;
     margin-bottom: 10px;
 }
