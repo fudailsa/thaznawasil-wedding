@@ -480,8 +480,8 @@ img {
 }
 
 .couple .heart-divider {
-    font-family: "Cookie", cursive;
-    font-size: 23px;
+    font-family: "Brittany";
+    font-size: clamp(30px, 4vw, 44px);
     font-style: italic;
     color: var(--gold);
 }
@@ -532,13 +532,13 @@ img {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    max-width: 260px;
+    max-width: 220px;
     margin: 0 auto;
 }
 
 .countdown-item {
-    width: 70px;
-    height: 70px;
+    width: 60px;
+    height: 60px;
     box-sizing: border-box;
     border: 1.5px solid #9B8054;
     border-radius: 50%;

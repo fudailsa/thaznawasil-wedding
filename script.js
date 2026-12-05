@@ -17,6 +17,7 @@ envelope.addEventListener("click", async function () {
     openingScreen.classList.add("video-playing");
 
     try {
+        openingVideo.playbackRate = 2;
         await openingVideo.play();
     } catch (error) {
         console.error("Video playback failed:", error);
