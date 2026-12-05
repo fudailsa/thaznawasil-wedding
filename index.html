@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Wedding Invitation | Thaweel & Lina | Thazna & Wasil</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <main id="invitation">
+
+        <!-- SECTION 1: OPENING ENVELOPE -->
+
+        <section id="opening-screen">
+
+            <img src="assets/images/envelope.png" alt="Wedding Invitation Envelope" class="envelope-image"
+                id="envelope-trigger">
+            <div class="envelope-overlay">
+                <div class="play-button">
+                    <iconify-icon icon="majesticons:hand-click-line" class="hand-icon"></iconify-icon>
+                </div>
+                <p class="tap-text">Open Invitation</p>
+            </div>
+            <video id="opening-video" class="opening-video" playsinline preload="auto" muted>
+                <source src="assets/videos/envelope.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+
+        </section>
+
+
+        <!-- SECTION 2: ARABIC GREETING -->
+
+        <section id="greeting-section">
+
+            <div class="greeting-content">
+
+                <p class="arabic-greeting" dir="rtl">
+                    السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+                </p>
+
+                <p class="bismillah-translation">
+                    In the name of Allah, the Most Gracious, the Most Merciful
+                </p>
+
+            </div>
+            <!-- Upper Right Decoration -->
+            <img src="assets/images/hello.png" alt="" class="hello-decoration">
+
+            <!-- Lower Left Decoration -->
+            <img src="assets/images/hi.png" alt="" class="hi-decoration">
+
+            <!-- SCROLL BUTTON -->
+
+            <a href="#details-section" class="scroll-button">
+                SCROLL
+            </a>
+
+        </section>
+
+
+        <!-- SECTION 3: MAIN INVITATION -->
+        <section id="details-section">
+
+            <!-- FLORAL DECORATION -->
+            <img src="assets/images/hello.png" alt="" class="top-flower-right">
+
+            <img src="assets/images/Hello1.png" alt="" class="top-flower-left">
+
+            <!-- CHANDELIER -->
+            <img src="assets/images/light.png" alt="" class="chandelier">
+
+            <!-- FAMILY INTRODUCTION -->
+            <div class="family-intro">
+                <p>
+                    With the blessings of Almighty Allah and the love <br>of our families, we cordially invite you
+                    to join us <br>in celebrating the wedding of, <br><br>
+                </p>
+            </div>
+
+            <!-- COUPLES' NAMES -->
+            <div class="couples-container">
+
+                <div class="couple">
+                    <h1>Thaweel Shoukath</h1>
+                    <span class="heart-divider">with</span>
+                    <h1>Lina Thameem<br>
+                    </h1>
+                </div>
+                <div class="couple-divider">
+                    <br>———✧———<br><br>
+                </div>
+                <div class="couple">
+                    <h1>Fathima Thazna</h1>
+                    <span class="heart-divider">with</span>
+                    <h1>Wasil Ahammed<br>
+                        <br>
+                    </h1>
+                </div>
+
+            </div>
+
+
+
+            <!-- WEDDING COUNTDOWN -->
+            <div class="countdown-section">
+                <div class="countdown-container">
+
+                    <div class="countdown-item">
+                        <span id="days">00</span>
+                        <small>Days</small>
+                    </div>
+
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <small>Hours</small>
+                    </div>
+
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <small>Minutes</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- PARENTS' INVITATION & FAMILY DETAILS -->
+        <!-- PARENTS & FAMILY DETAILS -->
+        <div class="parents-invitation-section">
+
+            <div class="parents-section">
+
+                <h2>Shoukkathali Kilsingantakam <br>&<br>Ashida Kattil Veedu</h2>
+
+                <p class="parents-message">
+                    Request the pleasure of your company at the wedding celebrations of our children.
+                </p>
+
+                <!-- FAMILY DETAILS -->
+                <div class="family-details-container">
+
+                    <!-- FIRST COUPLE -->
+                    <div class="family-couple">
+
+                        <h2>Thaweel Shoukath</h2>
+
+                        <div class="couple-connection">
+                            <span>———&nbsp;with&nbsp;———</span>
+                        </div>
+
+                        <h2>Lina Thameem</h2>
+
+                        <p>
+                            D/o. Thameem Kadakkalakam & Saniya Koyassan Veedu
+                        </p>
+
+                    </div>
+
+                    <!-- SECOND COUPLE -->
+                    <div class="family-couple">
+
+                        <h2>Fathima Thazna</h2>
+
+                        <div class="couple-connection">
+                            <span>———&nbsp;with&nbsp;———</span>
+                        </div>
+
+                        <h2>Wasil Ahammed</h2>
+
+                        <p>
+                            S/o. Abdul Nizar Pazhaya Thoppil & Mily Eramakka Veedu
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SAVE THE DATE -->
+            <div class="save-date-section">
+
+                <div class="save-date-content">
+
+                    <p class="save-date-heading">Save The Date</p>
+
+                    <div class="scratch-circles">
+
+                        <div class="scratch-circle">
+                            <div class="revealed-date">26</div>
+                            <canvas class="scratch-canvas"></canvas>
+                        </div>
+
+                        <div class="scratch-circle">
+                            <div class="revealed-date">DEC</div>
+                            <canvas class="scratch-canvas"></canvas>
+                        </div>
+
+                        <div class="scratch-circle">
+                            <div class="revealed-date">2026</div>
+                            <canvas class="scratch-canvas"></canvas>
+                        </div>
+
+                    </div>
+
+                    <p class="scratch-instruction">SCRATCH TO REVEAL</p>
+
+                    <!-- WEDDING SCHEDULE -->
+                    <div class="wedding-schedule">
+
+                        <div class="schedule-list">
+
+                            <div class="schedule-item">
+                                <h3>Nikkah</h3>
+                                <p>Thaweel & Lina</p>
+                                <span>5:00 PM</span>
+                            </div>
+
+                            <div class="schedule-item">
+                                <h3>Ladies Reception</h3>
+                                <span>6:15 PM</span>
+                            </div>
+
+                            <div class="schedule-item">
+                                <h3>Gents Reception</h3>
+                                <span>7:30 PM</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!-- WEDDING VENUE -->
+                    <div class="venue-section">
+
+                        <p class="venue-heading">The Venue</p>
+
+                        <h2>Grand Auditorium</h2>
+
+                        <p class="venue-address">
+                            Francis Road &nbsp;,&nbsp;Calicut
+                        </p>
+
+                        <a href="https://www.google.com/maps/search/?api=1&query=Grand+Auditorium+Francis+Road+Calicut"
+                            target="_blank" rel="noopener noreferrer" class="directions-button">
+                            GET DIRECTIONS
+                        </a>
+
+                    </div>
+                    <!-- CLOSING MESSAGE -->
+                    <div class="closing-section">
+
+                        <p class="closing-message">
+                            Your presence and blessings will make our celebration even more special.
+                        </p>
+
+                        <div class="happiness-credit">
+                            <p>
+                                <br>Sharing the happiness
+                            </p>
+                            <h3>Thansif Shoukath</h3>
+                        </div>
+
+                    </div>
+
+                    <p class="designer-credit">
+                        Designed by
+                        <a href="https://www.instagram.com/fudaiil/" target="_blank" rel="noopener noreferrer">
+                            FudaiiL
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

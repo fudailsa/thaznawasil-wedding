@@ -1,0 +1,1199 @@
+/* =========================================
+   1. CUSTOM FONTS
+========================================= */
+
+@font-face {
+    font-family: "Marquis";
+    src: url("assets/fonts/marquis.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Avakine";
+    src: url("assets/fonts/avakine-regular.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Caveat";
+    src: url("assets/fonts/Caveat.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Monsieur";
+    src: url("assets/fonts/MonsieurLaDoulaise-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Lavishly Yours";
+    src: url("assets/fonts/LavishlyYours-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("assets/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Brittany";
+    src: url("assets/fonts/BrittanySignature.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cookie";
+    src: url("./assets/fonts/Cookie-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================
+   2. ROOT & BASIC RESET
+========================================= */
+
+:root {
+    --bg-color: #e8dfcd;
+    --text-primary: #610B14;
+    --gold: #9B8054;
+    --ivory: #FFFDF7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Avakine", serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow: hidden;
+    overflow-x: hidden;
+}
+
+html.invitation-open,
+body.invitation-open {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   3. OPENING ENVELOPE
+========================================= */
+
+#opening-screen {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: transparent;
+}
+
+.envelope-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100vw;
+    height: 100svh;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1.35);
+    cursor: pointer;
+    transition: opacity 0.7s ease;
+}
+
+.envelope-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.play-button {
+    width: 65px;
+    height: 65px;
+    border: 1.5px solid #9B8054;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulse 2s infinite;
+}
+
+.hand-icon {
+    font-size: 38px;
+    color: #9B8054;
+    animation: tapAnimation 2s infinite ease-in-out;
+}
+
+.tap-text {
+    margin-top: 20px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9B8054;
+    text-align: center;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(155, 128, 84, 0.4);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 20px rgba(155, 128, 84, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(155, 128, 84, 0);
+    }
+}
+
+@keyframes tapAnimation {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(5px) scale(0.9);
+    }
+}
+
+.opening-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1.35);
+    z-index: 3;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease;
+}
+
+#opening-screen.video-playing .envelope-image {
+    opacity: 0;
+}
+
+#opening-screen.video-playing .opening-video {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   4. ARABIC GREETING PAGE
+========================================= */
+
+#greeting-section {
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    min-height: 100svh;
+    margin: 0 auto;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.greeting-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100svh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Greeting decorations */
+
+.hello-decoration {
+    position: absolute;
+    top: -25px;
+    right: -25px;
+    width: clamp(190px, 42vw, 300px);
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hi-decoration {
+    position: absolute;
+    bottom: -25px;
+    left: -25px;
+    width: clamp(190px, 42vw, 300px);
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Arabic text */
+
+.arabic-greeting {
+    font-family: "Avakine", serif;
+    font-size: clamp(30px, 6vw, 42px);
+    color: var(--text-primary);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.bismillah-translation {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(15px, 3.5vw, 18px);
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.8;
+    max-width: 90%;
+}
+
+/* Scroll indicator */
+
+.scroll-button {
+    position: absolute;
+    z-index: 2;
+    bottom: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.scroll-button::before {
+    content: "";
+    width: 23px;
+    height: 40px;
+    border: 1.5px solid var(--text-primary);
+    border-radius: 20px;
+}
+
+.scroll-button::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    background-color: var(--text-primary);
+    border-radius: 50%;
+    animation: scroll-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translateY(20px);
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   5. MAIN INVITATION PAGE
+========================================= */
+
+#details-section {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    min-height: 100svh;
+    margin: 0 auto;
+    background-image: url("assets/images/bg.png");
+    background-size: 125% 105%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Top-right flower */
+
+.top-flower-right {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: clamp(240px, 55vw, 380px);
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Top-left flower */
+
+.top-flower-left {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: clamp(240px, 55vw, 380px);
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Chandelier */
+
+.chandelier {
+    position: absolute;
+    top: 0.1px;
+    left: 50%;
+    width: clamp(160px, 26vw, 210px);
+    height: auto;
+    transform: translateX(-50%);
+    transform-origin: top center;
+    animation: chandelier-swing 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes chandelier-swing {
+    from {
+        transform: translateX(-50%) rotate(-3deg);
+    }
+
+    to {
+        transform: translateX(-50%) rotate(3deg);
+    }
+}
+
+
+/* =========================================
+   6. FAMILY INTRODUCTION
+========================================= */
+
+.family-intro {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 550px;
+    margin: 245px auto 0;
+    text-align: center;
+}
+
+.family-intro p {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+
+/* COUPLES' NAMES */
+
+.couples-container {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 620px;
+    margin: 0 auto;
+    display: grid;
+
+    gap: clamp(12px, 3vw, 22px);
+    grid-template-columns: 1fr;
+    text-align: center;
+    align-items: center;
+}
+
+.couple {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.couple h1 {
+    width: 100%;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(22px, 5.5vw, 27px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text-primary);
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.couple .heart-divider {
+    font-family: "Cookie", cursive;
+    font-size: 23px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+/* =========================================
+   8. INVITATION MESSAGE
+========================================= */
+
+.invitation-message {
+    position: relative;
+    z-index: 3;
+    width: 88%;
+    max-width: 550px;
+    margin: 30px auto 15px;
+    text-align: center;
+}
+
+.invitation-message p {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   9. COUNTDOWN
+========================================= */
+
+.countdown-section {
+    position: relative;
+    z-index: 3;
+    width: min(75%, 650px);
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.countdown-section h2 {
+    font-family: "Marquis", serif;
+    font-size: clamp(22px, 2.7vw, 32px);
+    font-weight: normal;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.countdown-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.countdown-item {
+    width: 85px;
+    height: 85px;
+    box-sizing: border-box;
+    border: 1.5px solid #9B8054;
+    border-radius: 50%;
+    background: rgba(155, 128, 84, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 0 auto;
+}
+
+.countdown-item span {
+    font-family: "Marquis", serif;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-item small {
+    font-family: "Avakine", serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   10. PARENTS' INVITATION
+========================================= */
+
+.parents-section {
+    position: relative;
+    z-index: 3;
+    width: min(85%, 650px);
+    margin: 45px auto 50px;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.parents-heading {
+    font-family: "Avakine", serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.parents-section>h2 {
+    font-family: "Times New Roman", serif;
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.parents-message {
+    font-family: "Avakine", serif;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    line-height: 2;
+    margin: 22px auto 0;
+    max-width: 550px;
+}
+
+
+/* =========================================
+   11. FAMILY DETAILS
+========================================= */
+
+.family-details-container {
+    width: min(90%, 620px);
+    margin: 55px auto 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+}
+
+.family-couple {
+    width: 100%;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.family-couple h2 {
+    font-family: "Brittany";
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.family-couple h2:last-of-type {
+    margin-bottom: 3px;
+}
+
+.couple-connection {
+    margin: 12px 0;
+}
+
+.couple-connection span {
+    font-family: "Avakine", serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+.family-couple p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    font-style: normal;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin: 8px auto;
+    max-width: 500px;
+}
+
+/* =========================================
+   12. SAVE THE DATE
+========================================= */
+
+.save-date-section {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.save-date-content {
+    width: min(90%, 550px);
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.save-date-heading {
+    font-family: "Cookie", cursive;
+    font-size: 48px;
+    font-weight: normal;
+}
+
+
+/* =========================================
+   13. SCRATCH CIRCLES
+========================================= */
+
+.scratch-circles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 3vw, 24px);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.scratch-circle {
+    position: relative;
+    width: clamp(82px, 25vw, 125px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--text-primary);
+    background: #fff8e9;
+    box-shadow: 0 3px 10px rgba(97, 11, 20, 0.12);
+}
+
+.revealed-date {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Times New Roman", serif;
+    font-size: clamp(27px, 6vw, 36px);
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    cursor: crosshair;
+    touch-action: none;
+    transition: opacity 0.6s ease;
+}
+
+.scratch-instruction {
+    font-family: "Avakine", serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    margin-bottom: 45px;
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   14. WEDDING SCHEDULE
+========================================= */
+
+.wedding-schedule {
+    width: min(90%, 650px);
+    margin: 45px auto 0;
+    color: var(--text-primary);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.schedule-item {
+    position: relative;
+    width: 100%;
+    padding: 24px 18px;
+    box-sizing: border-box;
+    text-align: center;
+    background: rgba(255, 253, 247, 0.45);
+    border: 1px solid rgba(97, 11, 20, 0.35);
+}
+
+.schedule-item h3 {
+    font-family: "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    color: var(--text-primary);
+}
+
+.schedule-item p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin: 0 0 12px;
+    color: var(--text-primary);
+}
+
+.schedule-item span {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(97, 11, 20, 0.4);
+    font-weight: 700;
+    font-family: "Avakine", serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   15. WEDDING VENUE
+========================================= */
+
+.venue-section {
+    width: min(90%, 600px);
+    margin: 75px auto 20px;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+/* THE VENUE */
+.venue-heading {
+    font-family: "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+/* VENUE NAME */
+.venue-section h2 {
+    font-family: "Cookie", cursive;
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+/* VENUE ADDRESS */
+.venue-address {
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* DIRECTIONS BUTTON */
+.directions-button {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    background: transparent;
+    text-decoration: none;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.directions-button:hover {
+    background: var(--text-primary);
+    color: var(--bg-color);
+}
+
+/* =========================================
+   16. CLOSING MESSAGE
+========================================= */
+
+.closing-section {
+    width: min(90%, 600px);
+    margin: 20px auto 0;
+    padding: 10px 15px 0;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.closing-message {
+    font-family: "Avakine", serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    margin: 0 auto 18px;
+    max-width: 550px;
+}
+
+.happiness-credit {
+    text-align: center;
+    margin: 0 auto 15px;
+    padding: 0;
+    color: #610B14;
+}
+
+.happiness-credit p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    margin: 0;
+    color: #610B14;
+}
+
+.happiness-credit h3 {
+    font-family: "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin-top: 5px;
+    color: #610B14;
+}
+
+.designer-credit {
+    margin: 20px auto 0;
+    padding-bottom: 1px;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--gold);
+}
+
+.designer-credit a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   17. SCROLL ANIMATIONS
+========================================= */
+
+.scroll-animate,
+.stagger-anim {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.scroll-animate.visible,
+.stagger-anim.visible,
+.scroll-animate.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.delay-2 {
+    transition-delay: 0.3s;
+}
+
+p .delay-3 {
+    transition-delay: 0.5s;
+}
+
+.delay-4 {
+    transition-delay: 0.8s;
+}
+
+
+/* =========================================
+   18. GENERAL CLEANUP
+========================================= */
+
+section {
+    border: none !important;
+}
+
+hr {
+    display: none;
+}
+
+
+/* =========================================
+   19. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Greeting page */
+
+    .greeting-content {
+        padding: 35px 15px;
+    }
+
+    /* Main invitation */
+
+    #details-section {
+        background-size: 125% 105%;
+        background-position: center top;
+    }
+
+    .family-intro {
+        width: 90%;
+        margin-top: 195px;
+        margin-bottom: 0;
+    }
+
+    .family-intro p {
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        line-height: 1.5;
+    }
+
+    .couples-container {
+        width: 90%;
+        gap: 0px;
+    }
+
+    .couple {
+        gap: 5px;
+    }
+
+    .couple h1 {
+        font-size: clamp(19px, 4.8vw, 22px);
+        line-height: 1.25;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .couple .heart-divider {
+        font-size: 1.2rem;
+    }
+
+    .invitation-message {
+        width: 88%;
+        margin: 25px auto 12px;
+    }
+
+    .invitation-message p {
+        font-size: 0.8rem;
+        line-height: 1.7;
+    }
+
+    /* Countdown */
+
+    .countdown-section {
+        width: 85%;
+        margin: 0 auto 30px;
+    }
+
+    .countdown-section h2 {
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .countdown-container {
+        gap: 2px;
+    }
+
+    .countdown-item {
+        min-height: 48px;
+        padding: 3px;
+        gap: 2px;
+    }
+
+    .countdown-item span {
+        font-size: clamp(24px, 7vw, 34px);
+    }
+
+    .countdown-item small {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    /* Parents and family */
+
+    .parents-section {
+        margin: 35px auto 40px;
+    }
+
+    .family-details-container {
+        gap: 35px;
+        margin-top: 40px;
+    }
+
+    .family-couple h2 {
+        font-size: clamp(27px, 7vw, 36px);
+    }
+
+    /* Save the date */
+
+    .save-date-section {
+        padding: 45px 15px;
+    }
+
+    .save-date-heading {
+        font-size: 44px;
+    }
+
+    .scratch-circles {
+        gap: 12px;
+    }
+
+    .scratch-circle {
+        width: clamp(82px, 25vw, 110px);
+    }
+
+    /* Wedding schedule */
+
+    .wedding-schedule {
+        width: 95%;
+        margin-top: 35px;
+    }
+
+    .schedule-item {
+        padding: 20px 12px;
+    }
+
+    .schedule-item h3 {
+        font-size: 24px;
+    }
+
+    /* Venue */
+
+    .venue-section {
+        margin-top: 55px;
+    }
+
+    .venue-address {
+        font-size: 16px;
+    }
+
+    /* Closing */
+
+    .closing-section {
+        margin-top: 45px;
+        padding-bottom: 40px;
+    }
+}
+
+
+/* =========================================
+   20. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.scroll-reveal {
+    opacity: 0 !important;
+    transform: translateY(30px) !important;
+    transition: opacity 1.2s ease, transform 1.2s ease !important;
+}
+
+.scroll-reveal.visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* FALLING WEDDING PETALS */
+
+.petal-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    width: 10px;
+    height: 16px;
+    border-radius: 80% 10% 80% 10%;
+    opacity: 0.75;
+    animation: petal-fall linear forwards;
+}
+
+@keyframes petal-fall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-20px, 110vh, 0) rotate(360deg);
+    }
+}
