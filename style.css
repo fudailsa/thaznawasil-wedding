@@ -537,8 +537,8 @@ img {
 }
 
 .countdown-item {
-    width: 70px;
-    height: 70px;
+    width: 60px;
+    height: 60px;
     box-sizing: border-box;
     border: 1.5px solid #9B8054;
     border-radius: 50%;
@@ -547,7 +547,7 @@ img {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     margin: 0 auto;
 }
 
