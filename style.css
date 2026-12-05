@@ -1024,6 +1024,7 @@ hr {
 
     .couple .heart-divider {
         font-size: 1.2rem;
+
     }
 
     .invitation-message {
@@ -1196,4 +1197,28 @@ hr {
     100% {
         transform: translate3d(-20px, 110vh, 0) rotate(360deg);
     }
+}
+
+.site-footer {
+    width: 100%;
+    margin: 20px auto 0;
+    padding-bottom: 1px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.site-footer p {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--gold);
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
 }
