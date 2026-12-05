@@ -1199,10 +1199,11 @@ hr {
     }
 }
 
+/* FOOTER - VERY BOTTOM OF PAGE */
 .site-footer {
     width: 100%;
-    margin: 20px auto 0;
-    padding-bottom: 1px;
+    margin-top: 0;
+    padding: 18px 10px 12px;
     text-align: center;
     position: relative;
     z-index: 5;
