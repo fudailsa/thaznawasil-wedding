@@ -532,7 +532,7 @@ img {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    max-width: 360px;
+    max-width: 300px;
     margin: 0 auto;
 }
 
