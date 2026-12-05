@@ -1223,3 +1223,27 @@ hr {
     text-decoration: none;
     font-weight: 500;
 }
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.site-footer {
+    margin-top: auto;
+    width: 100%;
+    padding: 12px 10px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
