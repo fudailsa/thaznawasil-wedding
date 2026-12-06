@@ -719,9 +719,8 @@ img {
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-family: "Times New Roman", serif;
-    font-size: clamp(27px, 6vw, 36px);
+    font-size: clamp(30px, 6vw, 41px);
     font-weight: 500;
     color: var(--text-primary);
     text-align: center;

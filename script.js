@@ -49,7 +49,7 @@ openingVideo.addEventListener("ended", function () {
 
 // WEDDING COUNTDOWN
 
-const weddingDate = new Date("2026-12-26T17:00:00+05:30").getTime();
+const weddingDate = new Date("2026-12-26T00:00:00+05:30").getTime();
 
 function updateCountdown() {
     const now = new Date().getTime();
