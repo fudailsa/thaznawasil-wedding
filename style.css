@@ -1247,3 +1247,31 @@ main {
     position: relative;
     z-index: 5;
 }
+
+/* HIGH-PRESSURE PARTY POPPER */
+
+.confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 12px;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    animation: party-burst 1.8s cubic-bezier(0.12, 0.7, 0.25, 1) forwards;
+}
+
+@keyframes party-burst {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(0.5);
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--rotation)) scale(1);
+        opacity: 0;
+    }
+}

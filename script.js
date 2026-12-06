@@ -77,6 +77,42 @@ setInterval(updateCountdown, 1000);
 /// SAVE THE DATE - THREE SCRATCH CIRCLES
 
 const scratchCircles = document.querySelectorAll(".scratch-circle");
+let revealedScratchCircles = 0;
+
+function triggerConfetti() {
+    if (navigator.vibrate) {
+        navigator.vibrate([100, 50, 150]);
+    }
+    const container = document.querySelector(".scratch-circles");
+    const rect = container.getBoundingClientRect();
+
+    const colors = ["#610B14", "#9B8054", "#D4AF78", "#FFFDF7", "#E8DFCD"];
+
+    for (let i = 0; i < 200; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+
+        const fromLeft = i < 60;
+
+        const x = (Math.random() * 140 - 70);
+        const y = -(Math.random() * 260 + 170);
+
+        piece.style.left = (fromLeft ? rect.left : rect.right) + "px";
+        piece.style.top = (rect.top + rect.height / 2) + "px";
+
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.setProperty("--burst-x", x + "px");
+        piece.style.setProperty("--burst-y", y + "px");
+        piece.style.setProperty("--rotation", (Math.random() * 1080) + "deg");
+        piece.style.animationDelay = Math.random() * 0.2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 3500);
+    }
+}
 
 function setupScratchCircle(circle) {
     const canvas = circle.querySelector(".scratch-canvas");
@@ -181,7 +217,7 @@ function setupScratchCircle(circle) {
             }
         }
 
-        if (cleared / total >= 0.45) {
+        if (cleared / total >= 0.2) {
             revealCircle();
         }
     }
@@ -193,6 +229,11 @@ function setupScratchCircle(circle) {
         canvas.style.opacity = "0";
         canvas.style.pointerEvents = "none";
 
+        revealedScratchCircles++;
+
+        if (revealedScratchCircles === scratchCircles.length) {
+            triggerConfetti();
+        }
     }
 
     canvas.addEventListener("pointerdown", function (e) {
