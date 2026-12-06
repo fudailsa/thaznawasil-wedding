@@ -92,7 +92,10 @@ function triggerConfetti() {
 
         const fromLeft = i < 60;
 
-        const x = (Math.random() * 140 - 70);
+        const x = fromLeft
+            ? Math.random() * 220
+            : -Math.random() * 220;
+
         const y = -(Math.random() * 260 + 170);
 
         piece.style.left = (fromLeft ? rect.left : rect.right) + "px";
