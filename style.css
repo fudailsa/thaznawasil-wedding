@@ -769,6 +769,7 @@ img {
     padding: 24px 18px;
     box-sizing: border-box;
     text-align: center;
+    border-radius: 20px;
     background: rgba(255, 253, 247, 0.45);
     border: 1px solid rgba(97, 11, 20, 0.35);
 }
