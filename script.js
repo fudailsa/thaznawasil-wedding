@@ -80,15 +80,13 @@ const scratchCircles = document.querySelectorAll(".scratch-circle");
 let revealedScratchCircles = 0;
 
 function triggerConfetti() {
-    if (navigator.vibrate) {
-        navigator.vibrate([100, 50, 150]);
-    }
+
     const container = document.querySelector(".scratch-circles");
     const rect = container.getBoundingClientRect();
 
     const colors = ["#610B14", "#9B8054", "#D4AF78", "#FFFDF7", "#E8DFCD"];
 
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 160; i++) {
         const piece = document.createElement("span");
         piece.className = "confetti-piece";
 
